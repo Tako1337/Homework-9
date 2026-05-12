@@ -1,0 +1,39 @@
+@startuml
+interface ArtifactVisitor {
+  visit(Weapon weapon)
+  visit(Potion potion)
+  visit(Scroll scroll)
+  visit(Ring ring)
+  visit(Armor armor)
+}
+
+abstract class Artifact {
+  - name: String
+  - value: int
+  - weight: int
+  + accept(visitor: ArtifactVisitor)
+}
+
+class Weapon
+class Potion
+class Scroll
+class Ring
+class Armor
+class Inventory
+class GoldAppraiser
+class EnchantmentScanner
+class CurseDetector
+class WeightCalculator
+
+Artifact <|-- Weapon
+Artifact <|-- Potion
+Artifact <|-- Scroll
+Artifact <|-- Ring
+Artifact <|-- Armor
+ArtifactVisitor <|.. GoldAppraiser
+ArtifactVisitor <|.. EnchantmentScanner
+ArtifactVisitor <|.. CurseDetector
+ArtifactVisitor <|.. WeightCalculator
+Inventory o-- Artifact
+Artifact ..> ArtifactVisitor
+@enduml
